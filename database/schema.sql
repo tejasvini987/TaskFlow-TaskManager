@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS taskflow_db;
+
+USE taskflow_db;
+
+CREATE TABLE IF NOT EXISTS tasks (
+    task_id INT PRIMARY KEY AUTO_INCREMENT,
+    title VARCHAR(150) NOT NULL,
+    description TEXT,
+    status VARCHAR(30) NOT NULL DEFAULT 'PENDING',
+    priority VARCHAR(20) NOT NULL DEFAULT 'MEDIUM',
+    due_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
